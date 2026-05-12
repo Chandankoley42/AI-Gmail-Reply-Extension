@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Email Reply — Options</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 20px; color: #111827; }
+    h1 { font-size: 20px; }
+    label { display: block; margin-top: 16px; font-size: 13px; font-weight: 600; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; box-sizing: border-box; margin-top: 4px; }
+    button { margin-top: 16px; padding: 10px 16px; background: #6366f1; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    button.secondary { background: #f3f4f6; color: #111827; margin-left: 8px; }
+    .status { margin-top: 12px; font-size: 13px; }
+    .ok { color: #059669; } .err { color: #dc2626; }
+    .hint { font-size: 12px; color: #6b7280; margin-top: 4px; }
+    .key-group { display: none; }
+    .key-group.active { display: block; }
+  </style>
+</head>
+<body>
+  <h1>AI Email Reply — Settings</h1>
+
+  <label>AI Provider
+    <select id="provider">
+      <option value="openai">OpenAI</option>
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="gemini">Google Gemini</option>
+    </select>
+  </label>
+
+  <div class="key-group" id="group-openai">
+    <label>OpenAI API Key
+      <input id="openaiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      <div class="hint">Get a key at platform.openai.com/api-keys</div>
+    </label>
+  </div>
+
+  <div class="key-group" id="group-anthropic">
+    <label>Anthropic API Key
+      <input id="anthropicKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      <div class="hint">Get a key at console.anthropic.com/settings/keys</div>
+    </label>
+  </div>
+
+  <div class="key-group" id="group-gemini">
+    <label>Gemini API Key
+      <input id="geminiKey" type="password" placeholder="AIza..." autocomplete="off" />
+      <div class="hint">Get a key at aistudio.google.com/app/apikey</div>
+    </label>
+  </div>
+
+  <label>Model
+    <input id="model" type="text" placeholder="gpt-4o-mini" />
+    <div class="hint" id="modelHint">Defaults: OpenAI <code>gpt-4o-mini</code>, Anthropic <code>claude-3-5-haiku-latest</code>, Gemini <code>gemini-1.5-flash</code></div>
+  </label>
+
+  <label>Default tone
+    <select id="tone">
+      <option value="formal">Formal</option>
+      <option value="friendly">Friendly</option>
+      <option value="short">Short</option>
+      <option value="aggressive">Aggressive</option>
+    </select>
+  </label>
+
+  <button id="save">Save</button>
+  <button id="test" class="secondary">Test connection</button>
+  <div id="status" class="status"></div>
+
+  <p class="hint" style="margin-top:24px">All keys are stored locally in your browser via <code>chrome.storage.local</code>. They are never sent anywhere except directly to your chosen provider.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>
